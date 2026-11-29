@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUECASH</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#080d18;color:white;padding:20px}
+.header{display:flex;justify-content:space-between;margin-bottom:30px}
+.logo{font-size:27px;font-weight:bold;color:#19d69b}
+.profile{background:#172337;padding:12px;border-radius:50%}
+.balance{background:linear-gradient(135deg,#087f62,#13c995);padding:25px;border-radius:20px;margin-bottom:30px}
+.balance p{font-size:14px}
+.balance h1{font-size:36px;margin:15px 0}
+h2{font-size:19px;margin-bottom:18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:30px}
+.action{background:#121e30;padding:25px 10px;text-align:center;border-radius:16px;border:1px solid #26364c}
+.icon{font-size:30px;margin-bottom:12px}
+.action h3{font-size:15px}
+.transaction{background:#121e30;padding:22px;border-radius:15px;text-align:center;color:#aebbd0}
+.footer{text-align:center;margin-top:35px;color:#718096;font-size:12px}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo">TRUECASH</div>
+<div class="profile">👤</div>
+</div>
+<div class="balance">
+<p>Available Balance</p>
+<h1>৳ 0.00</h1>
+<p>TRUECASH Wallet</p>
+</div>
+<h2>Our Services</h2>
+<div class="actions">
+<div class="action"><div class="icon">💰</div><h3>Deposit</h3></div>
+<div class="action"><div class="icon">💸</div><h3>Withdraw</h3></div>
+<div class="action"><div class="icon">🔄</div><h3>Transfer</h3></div>
+<div class="action"><div class="icon">📋</div><h3>History</h3></div>
+</div>
+<h2>Recent Transactions</h2>
+<div class="transaction">No transactions yet</div>
+<div class="footer">TRUECASH © 2026<br>Your Money, Your Trust.</div>
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+</script>
+</body>
+</html>
