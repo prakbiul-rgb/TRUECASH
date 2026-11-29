@@ -44,9 +44,36 @@ h2{font-size:19px;margin-bottom:18px}
 <div class="transaction">No transactions yet</div>
 <div class="footer">TRUECASH © 2026<br>Your Money, Your Trust.</div>
 <script>
-const tg=window.Telegram.WebApp;
+cconst tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
+
+async function registerTelegramUser() {
+  if (!tg.initData) {
+    console.log("Open TRUECASH inside Telegram.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/register", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({initData: tg.initData})
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      console.log("TRUECASH verified:", result.user);
+    } else {
+      console.error("Verification failed:", result.message);
+    }
+  } catch (error) {
+    console.error("Connection error:", error);
+  }
+}
+
+registerTelegramUser();;
 </script>
 </body>
 </html>
